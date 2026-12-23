@@ -1,34 +1,52 @@
-
-# Java compiled files
-*.class
-*.jar
-*.war
-
-# Maven build output
+HELP.md
 target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
 
-# IntelliJ IDEA
-.idea/
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
 *.iml
+*.ipr
 
-# Visual Studio Code
-.vscode/
-
-# Node.js dependencies
-node_modules/
-
-# React build output
-dist/
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
 build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
 
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
+**/application-local.properties
 
-# Logs
-*.log
+# Frontend dependencies and build files
+node_modules/
+frontend/dist/
+frontend/.vite/
 
-# Operating system files
-.DS_Store
-Thumbs.db
+# Backend build files
+**/target/
+
+# Postman local workspace
+.postman/
+
+/postman/
