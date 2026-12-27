@@ -27,6 +27,8 @@ public class ListingRequest {
 
     @DecimalMin(value = "0.0", message = "Price cannot be negative")
     private BigDecimal price;
+    @Size(max = 1000)
+    private String imageUrl;
 
     public String getTitle() {
         return title;
@@ -66,5 +68,12 @@ public class ListingRequest {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
+    }
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

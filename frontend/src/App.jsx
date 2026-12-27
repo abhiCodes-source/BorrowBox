@@ -10,6 +10,7 @@ import Listings from "./pages/Listings";
 import CreateListing from "./pages/CreateListing";
 import Requests from "./pages/Requests";
 import MyListings from "./pages/MyListings";
+import ListingDetails from "./pages/ListingDetails";
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -32,6 +33,14 @@ function AppContent() {
           element={
             <ProtectedRoute>
               <Listings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/listings/:id"
+          element={
+            <ProtectedRoute>
+              <ListingDetails />
             </ProtectedRoute>
           }
         />

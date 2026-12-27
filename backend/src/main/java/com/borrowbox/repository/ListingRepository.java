@@ -12,9 +12,9 @@ import java.util.List;
 
 public interface ListingRepository extends JpaRepository<Listing, Long> {
 
-    List<Listing> findByAvailableTrue();
+    List<Listing> findByAvailableTrueAndDeletedFalse();
 
-    List<Listing> findByOwner(User owner);
+    List<Listing> findByOwnerAndDeletedFalse(User owner);
 
     List<Listing> findByCategoryIgnoreCase(String category);
 
@@ -23,6 +23,7 @@ public interface ListingRepository extends JpaRepository<Listing, Long> {
     @Query("""
         SELECT l FROM Listing l
         WHERE l.available = true
+        AND l.deleted = false
         AND (:keyword = '' OR
              LOWER(l.title) LIKE LOWER(CONCAT('%', :keyword, '%')))
         AND (:category = '' OR

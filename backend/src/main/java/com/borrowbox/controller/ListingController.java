@@ -46,6 +46,14 @@ public class ListingController {
                 listingService.getAllAvailableListings()
         );
     }
+    @GetMapping("/{id}")
+    public ResponseEntity<ListingResponse> getListingById(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                listingService.getListingById(id)
+        );
+    }
 
     @GetMapping("/my")
     public ResponseEntity<List<ListingResponse>> getMyListings(
@@ -70,5 +78,14 @@ public class ListingController {
                         listingType
                 )
         );
+    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteListing(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        listingService.deleteListing(id, authentication.getName());
+
+        return ResponseEntity.noContent().build();
     }
 }

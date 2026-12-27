@@ -35,6 +35,19 @@ public class ItemRequestController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+    @PostMapping("/rent/{listingId}")
+    public ResponseEntity<ItemRequestResponse> rentItem(
+          @PathVariable Long listingId,
+         Authentication authentication) {
+
+     ItemRequestResponse response = requestService.createRequest(
+             listingId,
+                    authentication.getName(),
+                    ItemRequest.RequestType.RENT
+     );
+
+     return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
 
     @PostMapping("/purchase/{listingId}")
     public ResponseEntity<ItemRequestResponse> purchaseItem(

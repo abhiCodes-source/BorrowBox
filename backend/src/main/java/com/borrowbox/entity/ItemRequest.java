@@ -41,6 +41,7 @@ public class ItemRequest {
 
     public enum RequestType {
         BORROW,
+        RENT,
         PURCHASE
     }
 

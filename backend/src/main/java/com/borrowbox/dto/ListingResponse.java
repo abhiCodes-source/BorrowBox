@@ -14,6 +14,7 @@ public class ListingResponse {
     private String category;
     private Listing.ListingType listingType;
     private BigDecimal price;
+    private String imageUrl;
     private boolean available;
     private Long ownerId;
     private String ownerName;
@@ -26,6 +27,7 @@ public class ListingResponse {
         this.category = listing.getCategory();
         this.listingType = listing.getListingType();
         this.price = listing.getPrice();
+        this.imageUrl = listing.getImageUrl();
         this.available = listing.isAvailable();
         this.ownerId = listing.getOwner().getId();
         this.ownerName = listing.getOwner().getFullName();
@@ -42,4 +44,5 @@ public class ListingResponse {
     public Long getOwnerId() { return ownerId; }
     public String getOwnerName() { return ownerName; }
     public LocalDateTime getCreatedAt() { return createdAt; }
+    public String getImageUrl() { return imageUrl; }
 }

@@ -58,6 +58,7 @@ public class ListingService {
         listing.setCategory(request.getCategory().trim());
         listing.setListingType(type);
         listing.setPrice(price);
+        listing.setImageUrl(request.getImageUrl());
         listing.setOwner(owner);
 
         Listing savedListing = listingRepository.save(listing);
@@ -66,10 +67,21 @@ public class ListingService {
     }
 
     public List<ListingResponse> getAllAvailableListings() {
-        return listingRepository.findByAvailableTrue()
+        return listingRepository.findByAvailableTrueAndDeletedFalse()
                 .stream()
                 .map(ListingResponse::new)
                 .toList();
+    }
+    public ListingResponse getListingById(Long listingId) {
+
+        Listing listing = listingRepository.findById(listingId)
+                .filter(item -> item.isAvailable() && !item.isDeleted())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Listing not found"
+                ));
+
+        return new ListingResponse(listing);
     }
 
     public List<ListingResponse> getMyListings(String email) {
@@ -77,7 +89,7 @@ public class ListingService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "User not found"));
 
-        return listingRepository.findByOwner(owner)
+        return listingRepository.findByOwnerAndDeletedFalse(owner)
                 .stream()
                 .map(ListingResponse::new)
                 .toList();
@@ -95,5 +107,25 @@ public class ListingService {
                 .stream()
                 .map(ListingResponse::new)
                 .toList();
+    }
+    public void deleteListing(Long listingId, String email) {
+
+        Listing listing = listingRepository.findById(listingId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Listing not found"
+                ));
+    
+        if (!listing.getOwner().getEmail().equals(email)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You are not allowed to delete this listing"
+            );
+        }
+
+        listing.setDeleted(true);
+        listing.setAvailable(false);
+
+        listingRepository.save(listing);
     }
 }

@@ -57,10 +57,17 @@ public class ItemRequestService {
         }
 
         if (requestType == ItemRequest.RequestType.BORROW
-                && listing.getListingType() == Listing.ListingType.SALE) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "This item is listed for sale, not borrowing");
+               && listing.getListingType() != Listing.ListingType.FREE_LOAN) {
+           throw new ResponseStatusException(
+                 HttpStatus.BAD_REQUEST,
+                  "This item is not available for borrowing");
+        }
+
+        if (requestType == ItemRequest.RequestType.RENT
+              && listing.getListingType() != Listing.ListingType.RENT) {
+          throw new ResponseStatusException(
+                 HttpStatus.BAD_REQUEST,
+                 "This item is not available for rent");
         }
 
         if (requestType == ItemRequest.RequestType.PURCHASE
@@ -140,6 +147,14 @@ public class ItemRequestService {
         }
 
         request.setStatus(newStatus);
+
+        if (newStatus == ItemRequest.RequestStatus.APPROVED
+                && request.getRequestType() == ItemRequest.RequestType.PURCHASE) {
+
+            Listing listing = request.getListing();
+            listing.setAvailable(false);
+            listingRepository.save(listing);
+        }
 
         ItemRequest saved = requestRepository.save(request);
 

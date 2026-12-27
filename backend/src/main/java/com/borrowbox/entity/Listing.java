@@ -28,9 +28,14 @@ public class Listing {
 
     @Column(precision = 10, scale = 2)
     private BigDecimal price;
+    @Column(length = 1000)
+    private String imageUrl;
 
     @Column(nullable = false)
     private boolean available = true;
+
+    @Column(nullable = false)
+    private boolean deleted = false;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
@@ -96,7 +101,13 @@ public class Listing {
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
+    public String getImageUrl() {
+        return imageUrl;
+    }
 
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
     public boolean isAvailable() {
         return available;
     }
@@ -115,5 +126,12 @@ public class Listing {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
     }
 }

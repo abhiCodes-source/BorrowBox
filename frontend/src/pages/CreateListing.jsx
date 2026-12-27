@@ -11,6 +11,7 @@ function CreateListing() {
     category: "",
     listingType: "FREE_LOAN",
     price: "",
+    imageUrl: "",
   });
 
   const [error, setError] = useState("");
@@ -86,7 +87,15 @@ function CreateListing() {
           onChange={handleChange}
           required
         />
-
+        <label>Item Image URL</label>
+        <input
+          type="url"
+          name="imageUrl"
+          placeholder="https://example.com/item-image.jpg"
+          value={formData.imageUrl}
+          onChange={handleChange}
+        />
+        <small>Paste a direct link to your item's image.</small>
         <label>Listing Type</label>
         <select
           name="listingType"
