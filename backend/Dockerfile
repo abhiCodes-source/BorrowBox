@@ -2,10 +2,11 @@
 
 WORKDIR /app
 
+COPY settings.xml /root/.m2/settings.xml
 COPY pom.xml .
 COPY src ./src
 
-RUN mvn -DskipTests clean package
+RUN mvn -s /root/.m2/settings.xml -DskipTests clean package
 
 FROM eclipse-temurin:25-jre
 
